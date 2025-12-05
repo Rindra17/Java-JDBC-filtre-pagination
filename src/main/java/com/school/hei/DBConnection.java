@@ -19,4 +19,16 @@ public class DBConnection {
         }
         return null;
     }
+
+    public void closeDBConnection(Connection connection) {
+        if (connection != null) {
+            try {
+                connection.close();
+                System.out.println("Connection closed");
+            }
+            catch (Exception e) {
+                System.out.println("Connection close failed: " + e.getMessage());
+            }
+        }
+    }
 }
