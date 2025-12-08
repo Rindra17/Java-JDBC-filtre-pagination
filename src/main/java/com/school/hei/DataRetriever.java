@@ -81,11 +81,10 @@ public class DataRetriever {
         return productList;
    }
 
-   public List<Product> getProductsByCriteria (String productName, String categoryName, Instant creationMin, Instant creationMax) {
+   private List<Product> getProductsByCriteriaSchema (String productName, String categoryName, Instant creationMin, Instant creationMax, int page, int size) {
         List<Product> productList = new ArrayList<>();
         StringBuilder sql = new StringBuilder();
         List<Object> params = new ArrayList<>();
-        int paramIndex = 1;
 
         sql.append("select p.id, p.name, p.creation_datetime, pc.id as category_id, pc.name as category_name ")
                .append("from Product p ")
@@ -114,8 +113,16 @@ public class DataRetriever {
 
         sql.append("order by p.id");
 
+        if (page > 0 && size > 0) {
+            int offset = (page - 1) * size;
+            sql.append("limit ? offset ? ");
+            params.add(size);
+            params.add(offset);
+        }
+
         try (Connection conn = connection.getDBConnection();
             PreparedStatement preparedStatement = conn.prepareStatement(sql.toString())) {
+            int paramIndex = 1;
             for (Object param : params) {
                 preparedStatement.setObject(paramIndex, param);
                 paramIndex++;
@@ -148,5 +155,13 @@ public class DataRetriever {
             System.out.println("Error: " + e.getMessage());
         }
         return productList;
+    }
+
+    public List<Product> getProductsByCriteria (String productName, String categoryName, Instant creationMin, Instant creationMax) {
+       return getProductsByCriteriaSchema(productName, categoryName, creationMin, creationMax, 0,0);
+    }
+
+    public List<Product> getProductsByCriteria (String productName, String categoryName, Instant creationMin, Instant creationMax, int page, int size) {
+        return getProductsByCriteriaSchema(productName, categoryName, creationMin, creationMax, page, size);
     }
 }
