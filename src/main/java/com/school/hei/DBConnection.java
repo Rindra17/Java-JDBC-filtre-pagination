@@ -2,8 +2,6 @@ package com.school.hei;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.ResultSet;
-import java.sql.Statement;
 
 public class DBConnection {
     public Connection getDBConnection() {
@@ -19,34 +17,5 @@ public class DBConnection {
             System.out.println("Connection failed: " + e.getMessage());
         }
         return null;
-    }
-
-    public void closeResources(ResultSet resultSet, Statement statement, Connection connection) {
-        if (resultSet != null) {
-            try {
-                resultSet.close();
-                System.out.println("ResultSet closed");
-            } catch (Exception e) {
-                System.out.println("ResultSet close failed: " + e.getMessage());
-            }
-        }
-
-        if (statement != null) {
-            try {
-                statement.close();
-                System.out.println("Statement closed");
-            } catch (Exception e) {
-                System.out.println("Statement close failed: " + e.getMessage());
-            }
-        }
-
-        if (connection != null) {
-            try {
-                connection.close();
-                System.out.println("Connection closed");
-            } catch (Exception e) {
-                System.out.println("Connection close failed: " + e.getMessage());
-            }
-        }
     }
 }

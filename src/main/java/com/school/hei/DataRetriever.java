@@ -1,6 +1,7 @@
 package com.school.hei;
 
 import java.sql.*;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -65,8 +66,10 @@ public class DataRetriever {
                         Category category = new Category();
                         category.setId(resultSet.getInt("category_id"));
                         category.setName(resultSet.getString("category_name"));
+
                         product.setCategory(category);
                     }
+
                     productList.add(product);
                 }
             }
@@ -77,4 +80,73 @@ public class DataRetriever {
 
         return productList;
    }
+
+   public List<Product> getProductsByCriteria (String productName, String categoryName, Instant creationMin, Instant creationMax) {
+        List<Product> productList = new ArrayList<>();
+        StringBuilder sql = new StringBuilder();
+        List<Object> params = new ArrayList<>();
+        int paramIndex = 1;
+
+        sql.append("select p.id, p.name, p.creation_datetime, pc.id as category_id, pc.name as category_name ")
+               .append("from Product p ")
+               .append("inner join Product_category pc on p.id = pc.product_id ")
+               .append("where 1=1 ");
+
+        if  (productName != null && !productName.isEmpty()) {
+            sql.append("and p.name ilike ? ");
+            params.add("%" + productName + "%");
+        }
+
+        if (categoryName != null && !categoryName.isEmpty()) {
+            sql.append("and pc.name ilike ? ");
+            params.add("%" + categoryName + "%");
+        }
+
+        if (creationMin != null) {
+            sql.append("and p.creation_datetime >= ? ");
+            params.add(Timestamp.from(creationMin));
+        }
+
+        if (creationMax != null) {
+            sql.append("and p.creation_datetime <= ? ");
+            params.add(Timestamp.from(creationMax));
+        }
+
+        sql.append("order by p.id");
+
+        try (Connection conn = connection.getDBConnection();
+            PreparedStatement preparedStatement = conn.prepareStatement(sql.toString())) {
+            for (Object param : params) {
+                preparedStatement.setObject(paramIndex, param);
+                paramIndex++;
+            }
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    Product product = new Product();
+                    product.setId(resultSet.getInt("id"));
+                    product.setName(resultSet.getString("name"));
+
+                    Timestamp timestamp = resultSet.getTimestamp("creation_datetime");
+                    if (timestamp != null) {
+                        product.setCreationDatetime(timestamp.toInstant());
+                    }
+
+                    if (!resultSet.wasNull()) {
+                        Category category = new Category();
+                        category.setId(resultSet.getInt("category_id"));
+                        category.setName(resultSet.getString("category_name"));
+
+                        product.setCategory(category);
+                    }
+
+                    productList.add(product);
+                }
+           }
+        }
+        catch (SQLException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        return productList;
+    }
 }

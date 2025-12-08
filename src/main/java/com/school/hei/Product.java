@@ -56,7 +56,7 @@ public class Product {
                 ", name='" + name + '\'' +
                 ", creationDatetime=" + creationDatetime +
                 ", category=" + category.getName() +
-                '}';
+                "} \n";
     }
 
     public Category getCategory() {
