@@ -111,7 +111,7 @@ public class DataRetriever {
             params.add(Timestamp.from(creationMax));
         }
 
-        sql.append("order by p.id");
+        sql.append("order by p.id ");
 
         if (page > 0 && size > 0) {
             int offset = (page - 1) * size;

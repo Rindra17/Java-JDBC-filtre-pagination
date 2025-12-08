@@ -11,7 +11,6 @@ public class DBConnection {
 
         try {
             Connection connection = DriverManager.getConnection(url, username, password);
-            System.out.println("Connection successfully");
             return connection;
         } catch (Exception e) {
             System.out.println("Connection failed: " + e.getMessage());
