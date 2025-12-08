@@ -49,6 +49,16 @@ public class Product {
         return creationDatetime;
     }
 
+    @Override
+    public String toString() {
+        return "Product{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", creationDatetime=" + creationDatetime +
+                ", category=" + category.getName() +
+                '}';
+    }
+
     public Category getCategory() {
         return category;
     }
