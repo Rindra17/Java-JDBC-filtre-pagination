@@ -32,34 +32,34 @@ public class Main {
         System.out.println("\ngetProductsByCriteria(dell, null, null, null)");
         System.out.println(dataRetriever.getProductsByCriteria("Dell", null, null, null));
 
-        System.out.println("\ngetProductsByCriteria(null, info, null, null");
+        System.out.println("\ngetProductsByCriteria(null, info, null, null)");
         System.out.println(dataRetriever.getProductsByCriteria(null, "info", null, null));
 
-        System.out.println("\ngetProductsByCriteria(iPhone, mobile, null, null");
+        System.out.println("\ngetProductsByCriteria(iPhone, mobile, null, null)");
         System.out.println(dataRetriever.getProductsByCriteria("iPhone", "mobile", null, null));
 
         System.out.println("\ngetProductsByCriteria(null, null, 2024-02-01, 2024-03-01)");
         System.out.println(dataRetriever.getProductsByCriteria(null, null, minDate, maxDate));
 
-        System.out.println("\ngetProductsByCriteria(Samsung, bureau, null, null");
+        System.out.println("\ngetProductsByCriteria(Samsung, bureau, null, null)");
         System.out.println(dataRetriever.getProductsByCriteria("Samsung", "bureau", null, null));
 
-        System.out.println("\ngetProductsByCriteria(Sony, informatique, null, null");
+        System.out.println("\ngetProductsByCriteria(Sony, informatique, null, null)");
         System.out.println(dataRetriever.getProductsByCriteria("Sony", "informatique", null, null));
 
         System.out.println("\ngetProductsByCriteria(null, audio, 2024-01-01, 2024-12-01");
         System.out.println(dataRetriever.getProductsByCriteria(null, "audio", minDate2, maxDate2));
 
-        System.out.println("\ngetProductsByCriteria(null, null, null, null");
+        System.out.println("\ngetProductsByCriteria(null, null, null, null)");
         System.out.println(dataRetriever.getProductsByCriteria(null, null, null, null));
 
-        System.out.println("\ngetProductsByCriteria(null, null, null, null, 1, 10");
+        System.out.println("\ngetProductsByCriteria(null, null, null, null, 1, 10)");
         System.out.println(dataRetriever.getProductsByCriteria(null, null, null, null, 1,10));
 
-        System.out.println("\ngetProductsByCriteria(Dell, null, null, null, null, 1, 5");
+        System.out.println("\ngetProductsByCriteria(Dell, null, null, null, null, 1, 5)");
         System.out.println(dataRetriever.getProductsByCriteria("Dell", null, null, null,1,5));
 
-        System.out.println("\ngetProductsByCriteria(null, informatique, null, null, null, 1, 10);");
+        System.out.println("\ngetProductsByCriteria(null, informatique, null, null, null, 1, 10)");
         System.out.println(dataRetriever.getProductsByCriteria(null, "informatique", null, null,1,10));
     }
 }
